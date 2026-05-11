@@ -20,7 +20,24 @@ def index(): # função que gerencia rota
 
 @bp.route("/dashboard") # cria uma rota
 def dashboard(): # função que gerencia rota
-
     """ Panel de Vendas """
     # remover login
-    return render_template("dashboard/index.html" , title="Painel de Vendas") # Renderiza um template   
+    import locale
+    # Define a localidade para português do Brasil
+    locale.setlocale(locale.LC_ALL, 'pt_BR.UTF-8')
+    
+    vendas: list = [
+        {"mes":"Janeiro", "total":139519.19},
+        {"mes": "Fevereiro", "total": 1311594.99},
+        {"mes":"Março", "total":128519.31},
+        {"mes":"Abril", "total":139191.95},
+        {"mes":"Maio", "total":141611.11},
+        {"mes":"Junho", "total":142591.65},
+        {"mes":"Julho", "total":119996.18},
+        {"mes":"Agosto", "total":132199.89},
+        {"mes":"Setembro", "total":129889.69},
+        {"mes":"Outubro", "total":138598.29},
+        {"mes":"Novembro", "total":145599.99},
+        {"mes":"Dezembro", "total":211641.69},
+    ] # fim lista vendas
+    return render_template("dashboard/index.html", vendas=vendas, locale=locale) # Renderiza um template
